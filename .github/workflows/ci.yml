@@ -11,6 +11,10 @@ on:
 env:
   VULN_SHOP_REPO: ${{ github.repository_owner }}/vuln-shop
 
+# Read-only by default; a job that needs more asks for it.
+permissions:
+  contents: read
+
 jobs:
   e2e:
     name: UI, API, a11y and security tests (secure mode)
