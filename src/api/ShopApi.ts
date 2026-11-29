@@ -56,7 +56,7 @@ export class ShopApi {
 }
 
 /** Validate a payload against a schema, with a readable error listing every mismatch. */
-export function parse<T extends z.ZodTypeAny>(schema: T, data: unknown): z.infer<T> {
+function parse<T extends z.ZodTypeAny>(schema: T, data: unknown): z.infer<T> {
   const result = schema.safeParse(data);
   if (!result.success) {
     throw new Error(`Contract violation:\n${JSON.stringify(result.error.issues, null, 2)}\nPayload: ${JSON.stringify(data)}`);

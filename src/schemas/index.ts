@@ -7,7 +7,7 @@ import { z } from 'zod';
  */
 export const HealthSchema = z.object({ status: z.literal('ok'), mode: z.enum(['vulnerable', 'secure']) }).strict();
 
-export const ProductSchema = z
+const ProductSchema = z
   .object({ id: z.number().int().positive(), name: z.string().min(1), price: z.number().nonnegative() })
   .strict();
 export const ProductListSchema = z.array(ProductSchema);
@@ -26,8 +26,3 @@ export const OrderSchema = z
 export const ReviewCreatedSchema = z.object({ id: z.number().int().positive() }).strict();
 
 export const ChatReplySchema = z.object({ reply: z.string() }).strict();
-
-export const ErrorSchema = z.object({ detail: z.unknown() });
-
-export type Product = z.infer<typeof ProductSchema>;
-export type Order = z.infer<typeof OrderSchema>;

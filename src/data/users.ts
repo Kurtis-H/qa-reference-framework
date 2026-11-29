@@ -4,8 +4,6 @@ export const users = {
   bob: { username: 'bob', password: 'bob123', orderId: 2, address: 'Bob Street' },
 } as const;
 
-export type UserKey = keyof typeof users;
-
 export const products = {
   keyboard: { id: 1, name: 'Mechanical Keyboard' },
   hub: { id: 2, name: 'USB-C Hub' },
