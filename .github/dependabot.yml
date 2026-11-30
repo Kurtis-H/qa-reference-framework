@@ -6,6 +6,7 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
-    directory: "/"
+    # The workflows, and the local composite action they share.
+    directories: ["/", "/.github/actions/*"]
     schedule:
       interval: weekly
