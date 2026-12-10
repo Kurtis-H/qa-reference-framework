@@ -44,6 +44,12 @@ jobs:
           path: |
             playwright-report/
             reports/junit.xml
+      - name: Report results to the quality dashboard
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            junit UI, API, a11y and security tests (Playwright): reports/junit.xml
 
   security-proof:
     name: Prove the security suite catches real bugs
@@ -90,6 +96,12 @@ jobs:
         with:
           name: k6-summary
           path: reports/k6-summary.json
+      - name: Report results to the quality dashboard
+        if: always()
+        uses: Kurtis-H/quality-dashboard/report@6a1ab0046ad94806e493b26bade083f79aee2797 # main
+        with:
+          results: |
+            k6 Performance smoke (k6): reports/k6-summary.json
 
   scans:
     name: ZAP and Trivy scans
